@@ -18,5 +18,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to staging environment...'
+                bat 'if not exist staging mkdir staging'
+                bat 'xcopy /Y target\\*.class staging\\ || echo No artifacts to copy'
+            }
+        }
     }
 }
